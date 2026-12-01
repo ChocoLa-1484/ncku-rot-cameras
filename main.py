@@ -1,11 +1,13 @@
-"""32 機總覽：獨立視窗，4 列 × 8 欄同時預覽 32 台攝影機。
+"""32 機總覽：獨立視窗，4 列 × 8 欄同時預覽 32 台攝影機（純顯示，無錄影）。
+每行最左邊的 checkbox 可一次開 / 關該行 8 台。
 
 啟動：start.bat，或在本資料夾執行 python main.py
 
 - 32 台帳密都一樣，從本資料夾的 config.ini 讀。
 - IP 前三段相同（IP_PREFIX），最後一段見 IP_LAST（.1~.20、.35~.46，共 32 台）。
 - 名稱必須跟 go2rtc.yaml 的 stream 名一致（go2rtc 模式下連 rtsp://127.0.0.1:8554/<名稱>）：
-  .1~.20 = Rot01~20（沿用現有名稱）、.35~.46 = Cam35~Cam46（暫定，改名要連 go2rtc.yaml 一起改）。
+  .1~.20 = Rot01~Rot20、.35~.46 = Rot21~Rot32（改名要連 go2rtc.yaml 一起改）。
+- 畫面排列是 S 型：第 1、3 行左到右，第 2、4 行右到左。
 
 注意：不要跟原本的 PTZ 錄影 App 同時開，兩邊都會啟動 go2rtc（同一個 port 8554）。
 """
@@ -26,11 +28,9 @@ UI_FPS       = 15
 def camera_name(n: int) -> str:
     """IP 最後一段 → 相機名稱（要跟 go2rtc.yaml 的 stream 名一致）。"""
     if 1 <= n <= 20:
-        return f"Rot{n:02d}"
-    if 21 <= n <= 26:
-        return f"Sti{n - 20:02d}"
-    if 27 <= n <= 34:
-        return f"Ptz{n - 26:02d}"
+        return f"Rot{n:02d}"      # .1~.20  → Rot01~Rot20
+    if 35 <= n <= 46:
+        return f"Rot{n - 14:02d}" # .35~.46 → Rot21~Rot32
     return f"Cam{n:02d}"
 
 
@@ -59,8 +59,7 @@ def _run():
             self.wall = MultiCameraTab(
                 camera_ips=ips, camera_names=names,
                 rows=(COUNT + COLS - 1) // COLS, cols=COLS,
-                compact=True, preview_size=PREVIEW_SIZE, ui_fps=UI_FPS,
-                struck_out=(),
+                preview_size=PREVIEW_SIZE, ui_fps=UI_FPS,
             )
             self.setCentralWidget(self.wall)
 
@@ -112,7 +111,7 @@ def _warn_if_credentials_unset():
 
 
 def _chdir_to_app_dir():
-    """icons/、wsdl/、ffmpeg.exe、go2rtc.exe 都是相對工作目錄找的 → 切到本檔所在資料夾。"""
+    """icons/、ffmpeg.exe、go2rtc.exe 都是相對工作目錄找的 → 切到本檔所在資料夾。"""
     if not getattr(sys, "frozen", False):
         os.chdir(os.path.dirname(os.path.abspath(__file__)))
 

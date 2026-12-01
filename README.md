@@ -1,6 +1,7 @@
 # 32 機總覽（camera_wall）
 
-獨立的小程式：一個視窗 4 列 × 8 欄，同時預覽 32 台攝影機（每格可勾選錄影）。
+獨立的小程式：一個視窗 4 列 × 8 欄，同時顯示 32 台攝影機（純預覽，沒有錄影功能）。
+每行最左邊的「第 N 行」checkbox 可以一次開 / 關該行 8 台。
 
 ## 執行
 1. 下載外部執行檔（見下方「需要的外部檔案」）
@@ -25,4 +26,5 @@
 ## 注意
 不要跟原本的 PTZ 錄影 App 同時開：兩邊都會啟動 go2rtc（port 8554）。
 
-`utils/`、`camera_wall/multi_camera_tab.py`（主專案中位於 `ptz_control/`）、`wsdl/` 是從主專案複製來的，之後主專案修 bug 不會自動同步過來。
+`utils/` 是從主專案複製來的，之後主專案修 bug 不會自動同步過來。`utils/stream_thread.py` 為了方便跟主專案對照，保留原本的錄影程式碼，但本程式不會用到。
+`camera_wall/multi_camera_tab.py` 已改寫成純預覽版本，跟主專案的 `ptz_control/multi_camera_tab.py` 不同。
