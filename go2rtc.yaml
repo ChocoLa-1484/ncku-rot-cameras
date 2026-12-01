@@ -1,0 +1,44 @@
+# camera_wall 用的 go2rtc 本機 restream 設定（32 台）。
+# App 啟動時自動跑 go2rtc.exe -config go2rtc.yaml；帳密從 config.ini 帶入環境變數。
+# 串流名稱必須跟 main.py 的 camera_name() 一致；App 連 rtsp://127.0.0.1:8554/<name>。
+# 除錯：瀏覽器開 http://127.0.0.1:1984 可看每條 stream 狀態。
+
+api:
+  listen: "127.0.0.1:1984"
+
+rtsp:
+  listen: "127.0.0.1:8554"
+
+streams:
+  Rot01: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.1:554/stream0
+  Rot02: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.2:554/stream0
+  Rot03: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.3:554/stream0
+  Rot04: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.4:554/stream0
+  Rot05: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.5:554/stream0
+  Rot06: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.6:554/stream0
+  Rot07: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.7:554/stream0
+  Rot08: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.8:554/stream0
+  Rot09: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.9:554/stream0
+  Rot10: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.10:554/stream0
+  Rot11: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.11:554/stream0
+  Rot12: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.12:554/stream0
+  Rot13: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.13:554/stream0
+  Rot14: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.14:554/stream0
+  Rot15: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.15:554/stream0
+  Rot16: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.16:554/stream0
+  Rot17: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.17:554/stream0
+  Rot18: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.18:554/stream0
+  Rot19: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.19:554/stream0
+  Rot20: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.20:554/stream0
+  Cam35: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.35:554/stream0
+  Cam36: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.36:554/stream0
+  Cam37: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.37:554/stream0
+  Cam38: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.38:554/stream0
+  Cam39: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.39:554/stream0
+  Cam40: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.40:554/stream0
+  Cam41: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.41:554/stream0
+  Cam42: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.42:554/stream0
+  Cam43: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.43:554/stream0
+  Cam44: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.44:554/stream0
+  Cam45: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.45:554/stream0
+  Cam46: rtsp://${PTZ_CAMERA_USER}:${PTZ_CAMERA_PASS}@10.30.3.46:554/stream0

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local config (contains camera credentials) - commit config.example.ini instead
+config.ini
+
+# Large third-party binaries (download separately, see README)
+ffmpeg.exe
+ffprobe.exe
+go2rtc.exe
+
+# Logs / recordings / output
+*.log
+recordings/
+output/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

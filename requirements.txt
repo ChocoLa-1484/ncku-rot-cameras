@@ -1,0 +1,4 @@
+numpy==2.4.3
+opencv-python==4.13.0.92
+PyQt5==5.15.11
+onvif_zeep==0.2.12       # PTZ / SetSynchronizationPoint；會連帶裝 zeep + lxml
