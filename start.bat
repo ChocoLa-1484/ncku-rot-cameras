@@ -6,7 +6,7 @@ setlocal
 cd /d "%~dp0"
 set "PYTHONUTF8=1"
 
-if exist ".venv\Scripts\python.exe" goto run_venv
+if exist ".venv\Scripts\python.exe" goto venv_ready
 if defined CONDA_PREFIX (
     set "PY=python"
     goto run
@@ -25,12 +25,21 @@ if not defined BASEPY (
 echo Creating .venv with %BASEPY% ...
 %BASEPY% -m venv .venv || goto fail
 ".venv\Scripts\python.exe" -m pip install --upgrade pip || goto fail
-".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
 
-:run_venv
+:venv_ready
 set "PY=.venv\Scripts\python.exe"
+REM .venv\requirements.installed is a copy of requirements.txt written only after pip
+REM succeeds. If it is missing (last install failed or was interrupted) or differs
+REM (requirements.txt was edited), install again instead of starting a broken .venv.
+fc /b requirements.txt .venv\requirements.installed >nul 2>nul && goto run
+echo Installing packages from requirements.txt ...
+%PY% -m pip install -r requirements.txt || goto fail
+copy /y requirements.txt .venv\requirements.installed >nul || goto fail
 
 :run
+REM Fetch ffmpeg.exe / ffprobe.exe / go2rtc.exe if missing or not the pinned version.
+REM Failures only warn (e.g. offline PC): main.py still starts with whatever exists.
+%PY% download_deps.py
 %PY% main.py
 if errorlevel 1 goto fail
 exit /b 0

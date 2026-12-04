@@ -11,6 +11,8 @@ config.ini
 ffmpeg.exe
 ffprobe.exe
 go2rtc.exe
+# download_deps.py temp files (left behind only if killed mid-extract)
+*.part
 
 # Logs / recordings / output
 *.log
